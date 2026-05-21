@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
+import '../models/user_profile.dart';
+import '../services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -25,21 +27,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'E-posta boş olamaz';
+      return 'E-posta bos olamaz';
     }
     final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
     if (!emailRegex.hasMatch(value.trim())) {
-      return 'Geçerli bir e-posta giriniz';
+      return 'Gecerli bir e-posta giriniz';
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Şifre boş olamaz';
+      return 'Sifre bos olamaz';
     }
     if (value.length < 6) {
-      return 'Şifre en az 6 karakter olmalı';
+      return 'Sifre en az 6 karakter olmali';
     }
     return null;
   }
@@ -48,26 +50,30 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
-    await Future.delayed(const Duration(milliseconds: 600));
+
+    final user = await AuthService.instance.login(
+      _emailController.text,
+      _passwordController.text,
+    );
 
     if (!mounted) return;
 
-    final email = _emailController.text.trim().toLowerCase();
-
-    // TODO: AuthService.login(email, password) cagrisi yapilacak.
-    if (email == 'customer@test.com') {
-      Navigator.of(context).pushReplacementNamed('/customer');
-    } else if (email == 'admin@test.com') {
-      Navigator.of(context).pushReplacementNamed('/admin');
-    } else {
+    if (user == null) {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Geçersiz giriş bilgileri'),
+          content: Text('Gecersiz giris bilgileri'),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
+      return;
+    }
+
+    if (user.role == UserRole.admin) {
+      Navigator.of(context).pushReplacementNamed('/admin');
+    } else {
+      Navigator.of(context).pushReplacementNamed('/customer');
     }
   }
 
@@ -120,7 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         const SizedBox(height: 20),
         const Text(
-          'Araç Ekspertiz',
+          'Arac Ekspertiz',
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
@@ -129,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         const SizedBox(height: 6),
         const Text(
-          'Hesabınıza giriş yapın',
+          'Hesabiniza giris yapin',
           style: TextStyle(
             fontSize: 15,
             color: AppColors.textSecondary,
@@ -162,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
       enabled: !_isLoading,
       onFieldSubmitted: (_) => _handleLogin(),
       decoration: InputDecoration(
-        labelText: 'Şifre',
+        labelText: 'Sifre',
         hintText: '******',
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
@@ -191,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 strokeWidth: 2.5,
               ),
             )
-          : const Text('Giriş Yap'),
+          : const Text('Giris Yap'),
     );
   }
 
@@ -200,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Text(
-          'Hesabınız yok mu?',
+          'Hesabiniz yok mu?',
           style: TextStyle(color: AppColors.textSecondary),
         ),
         TextButton(
@@ -208,7 +214,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ? null
               : () => Navigator.of(context).pushNamed('/register'),
           child: const Text(
-            'Kayıt Ol',
+            'Kayit Ol',
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
         ),

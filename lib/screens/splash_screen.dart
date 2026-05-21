@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
+import '../models/user_profile.dart';
+import '../services/auth_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,16 +18,20 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _checkSession() async {
-    // Splash gostermek icin kisa bir gecikme
-    await Future.delayed(const Duration(seconds: 2));
+    final restoreFuture = AuthService.instance.tryRestoreSession();
+    final minDelay = Future.delayed(const Duration(seconds: 2));
+    final results = await Future.wait([restoreFuture, minDelay]);
+    final user = results[0] as UserProfile?;
 
     if (!mounted) return;
 
-    // TODO: AuthService ile oturum kontrolu yapilacak.
-    // Eger oturum varsa kullanici rolune gore /customer veya /admin'e git.
-    // Eger oturum yoksa /login'e git.
-    // Simdilik dogrudan login'e yonlendiriyoruz.
-    Navigator.of(context).pushReplacementNamed('/login');
+    if (user == null) {
+      Navigator.of(context).pushReplacementNamed('/login');
+    } else if (user.role == UserRole.admin) {
+      Navigator.of(context).pushReplacementNamed('/admin');
+    } else {
+      Navigator.of(context).pushReplacementNamed('/customer');
+    }
   }
 
   @override
