@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../services/auth_service.dart';
+import 'appointment_create_screen.dart';
+import 'appointment_list_screen.dart';
 import 'vehicle_list_screen.dart';
 
 class CustomerHome extends StatelessWidget {
@@ -15,6 +17,18 @@ class CustomerHome extends StatelessWidget {
   void _openVehicles(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const VehicleListScreen()),
+    );
+  }
+
+  void _openAppointments(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const AppointmentListScreen()),
+    );
+  }
+
+  void _openCreateAppointment(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const AppointmentCreateScreen()),
     );
   }
 
@@ -130,7 +144,7 @@ class CustomerHome extends StatelessWidget {
         icon: Icons.add_circle_outline,
         title: 'Randevu Al',
         color: AppColors.primary,
-        onTap: () => _showComingSoon(context, 'Randevu Al'),
+        onTap: () => _openCreateAppointment(context),
       ),
       _QuickAction(
         icon: Icons.directions_car_outlined,
@@ -142,7 +156,7 @@ class CustomerHome extends StatelessWidget {
         icon: Icons.event_note_outlined,
         title: 'Randevularim',
         color: AppColors.statusPending,
-        onTap: () => _showComingSoon(context, 'Randevularim'),
+        onTap: () => _openAppointments(context),
       ),
       _QuickAction(
         icon: Icons.person_outline,
