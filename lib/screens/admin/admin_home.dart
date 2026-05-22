@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../services/auth_service.dart';
+import 'appointment_management_screen.dart';
 
 class AdminHome extends StatelessWidget {
   const AdminHome({super.key});
@@ -9,6 +10,21 @@ class AdminHome extends StatelessWidget {
     await AuthService.instance.logout();
     if (!context.mounted) return;
     Navigator.of(context).pushNamedAndRemoveUntil('/login', (_) => false);
+  }
+
+  void _openAppointments(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const AppointmentManagementScreen()),
+    );
+  }
+
+  void _showComingSoon(BuildContext context, String title) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$title sonraki commitlerde eklenecek'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -26,41 +42,177 @@ class AdminHome extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(
-                Icons.admin_panel_settings_outlined,
-                size: 80,
-                color: AppColors.primary,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'Hos geldiniz',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                user?.fullName ?? 'Admin',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
+              _buildWelcomeCard(user?.fullName ?? 'Admin'),
               const SizedBox(height: 24),
               const Text(
-                'Admin panel ekranlari sonraki commitlerde eklenecek',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.textSecondary),
+                'Yonetim',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
               ),
+              const SizedBox(height: 12),
+              _buildQuickActions(context),
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _buildWelcomeCard(String fullName) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [AppColors.primary, AppColors.primaryDark],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.2),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(
+              Icons.admin_panel_settings_outlined,
+              color: Colors.white,
+              size: 30,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Hos Geldiniz',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  fullName,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActions(BuildContext context) {
+    final actions = [
+      _AdminAction(
+        icon: Icons.event_note_outlined,
+        title: 'Tum Randevular',
+        color: AppColors.primary,
+        onTap: () => _openAppointments(context),
+      ),
+      _AdminAction(
+        icon: Icons.people_outline,
+        title: 'Musteriler',
+        color: AppColors.statusApproved,
+        onTap: () => _showComingSoon(context, 'Musteriler'),
+      ),
+      _AdminAction(
+        icon: Icons.directions_car_outlined,
+        title: 'Araclar',
+        color: AppColors.statusPending,
+        onTap: () => _showComingSoon(context, 'Araclar'),
+      ),
+      _AdminAction(
+        icon: Icons.bar_chart_outlined,
+        title: 'Raporlar',
+        color: AppColors.statusCompleted,
+        onTap: () => _showComingSoon(context, 'Raporlar'),
+      ),
+    ];
+
+    return GridView.count(
+      crossAxisCount: 2,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      childAspectRatio: 1.05,
+      children: actions.map((a) => _buildActionCard(a)).toList(),
+    );
+  }
+
+  Widget _buildActionCard(_AdminAction action) {
+    return InkWell(
+      onTap: action.onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: action.color.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(action.icon, color: action.color, size: 28),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              action.title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AdminAction {
+  final IconData icon;
+  final String title;
+  final Color color;
+  final VoidCallback onTap;
+
+  _AdminAction({
+    required this.icon,
+    required this.title,
+    required this.color,
+    required this.onTap,
+  });
 }
