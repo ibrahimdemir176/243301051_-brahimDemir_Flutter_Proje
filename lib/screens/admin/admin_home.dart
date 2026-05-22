@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../services/auth_service.dart';
 import 'appointment_management_screen.dart';
+import 'customer_management_screen.dart';
+import 'report_screen.dart';
+import 'vehicle_management_screen.dart';
 
 class AdminHome extends StatelessWidget {
   const AdminHome({super.key});
@@ -18,12 +21,21 @@ class AdminHome extends StatelessWidget {
     );
   }
 
-  void _showComingSoon(BuildContext context, String title) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$title sonraki commitlerde eklenecek'),
-        behavior: SnackBarBehavior.floating,
-      ),
+  void _openCustomers(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const CustomerManagementScreen()),
+    );
+  }
+
+  void _openVehicles(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const VehicleManagementScreen()),
+    );
+  }
+
+  void _openReports(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const ReportScreen()),
     );
   }
 
@@ -136,19 +148,19 @@ class AdminHome extends StatelessWidget {
         icon: Icons.people_outline,
         title: 'Musteriler',
         color: AppColors.statusApproved,
-        onTap: () => _showComingSoon(context, 'Musteriler'),
+        onTap: () => _openCustomers(context),
       ),
       _AdminAction(
         icon: Icons.directions_car_outlined,
         title: 'Araclar',
         color: AppColors.statusPending,
-        onTap: () => _showComingSoon(context, 'Araclar'),
+        onTap: () => _openVehicles(context),
       ),
       _AdminAction(
         icon: Icons.bar_chart_outlined,
         title: 'Raporlar',
         color: AppColors.statusCompleted,
-        onTap: () => _showComingSoon(context, 'Raporlar'),
+        onTap: () => _openReports(context),
       ),
     ];
 
