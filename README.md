@@ -130,15 +130,15 @@ lib/
 
 | Alan | Bilgi |
 |------|-------|
-| E-posta | |
-| Şifre | |
+| E-posta |mehmet@mail.com |
+| Şifre |123456 |
 
 ### Admin / Eksper
 
 | Alan | Bilgi |
 |------|-------|
-| E-posta | |
-| Şifre | |
+| E-posta |demir@test.com |
+| Şifre | 123456|
 
 ---
 
