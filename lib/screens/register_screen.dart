@@ -33,51 +33,51 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   String? _validateFullName(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Ad soyad bos olamaz';
+      return 'Ad soyad boş olamaz';
     }
     if (value.trim().length < 3) {
-      return 'Ad soyad en az 3 karakter olmali';
+      return 'Ad soyad en az 3 karakter olmalı';
     }
     return null;
   }
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'E-posta bos olamaz';
+      return 'E-posta boş olamaz';
     }
     final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
     if (!emailRegex.hasMatch(value.trim())) {
-      return 'Gecerli bir e-posta giriniz';
+      return 'Geçerli bir e-posta giriniz';
     }
     return null;
   }
 
   String? _validatePhone(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Telefon bos olamaz';
+      return 'Telefon boş olamaz';
     }
     if (value.trim().length < 10) {
-      return 'Gecerli bir telefon numarasi giriniz';
+      return 'Geçerli bir telefon numarası giriniz';
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Sifre bos olamaz';
+      return 'Şifre boş olamaz';
     }
     if (value.length < 6) {
-      return 'Sifre en az 6 karakter olmali';
+      return 'Şifre en az 6 karakter olmalı';
     }
     return null;
   }
 
   String? _validatePasswordConfirm(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Sifre tekrari bos olamaz';
+      return 'Şifre tekrarı boş olamaz';
     }
     if (value != _passwordController.text) {
-      return 'Sifreler eslesmiyor';
+      return 'Şifreler eşleşmiyor';
     }
     return null;
   }
@@ -87,36 +87,48 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     setState(() => _isLoading = true);
 
-    final user = await AuthService.instance.register(
-      _fullNameController.text.trim(),
-      _emailController.text.trim(),
-      _phoneController.text.trim(),
-      _passwordController.text,
-    );
+    try {
+      final user = await AuthService.instance.register(
+        _fullNameController.text.trim(),
+        _emailController.text.trim(),
+        _phoneController.text.trim(),
+        _passwordController.text,
+      );
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    if (user == null) {
-      setState(() => _isLoading = false);
+      if (user == null) {
+        setState(() => _isLoading = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Bu e-posta zaten kayıtlı'),
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        return;
+      }
+
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Bu e-posta zaten kayitli'),
+          content: Text('Kayıt başarılı, giriş yapabilirsiniz'),
+          backgroundColor: AppColors.success,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+
+      Navigator.of(context).pushReplacementNamed('/login');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Kayıt hatası: $e'),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
-      return;
     }
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Kayit basarili, giris yapabilirsiniz'),
-        backgroundColor: AppColors.success,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-
-    Navigator.of(context).pushReplacementNamed('/login');
   }
 
   @override
@@ -180,7 +192,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 18),
         const Text(
-          'Yeni Hesap Olustur',
+          'Yeni Hesap Oluştur',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -189,7 +201,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 6),
         const Text(
-          'Bilgilerinizi doldurun ve hesabinizi olusturun',
+          'Bilgilerinizi doldurun ve hesabınızı oluşturun',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 14,
@@ -209,7 +221,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       textCapitalization: TextCapitalization.words,
       decoration: const InputDecoration(
         labelText: 'Ad Soyad',
-        hintText: 'Adinizi ve soyadinizi girin',
+        hintText: 'Adınızı ve soyadınızı girin',
         prefixIcon: Icon(Icons.person_outline),
       ),
       validator: _validateFullName,
@@ -253,7 +265,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       textInputAction: TextInputAction.next,
       enabled: !_isLoading,
       decoration: InputDecoration(
-        labelText: 'Sifre',
+        labelText: 'Şifre',
         hintText: 'En az 6 karakter',
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
@@ -278,8 +290,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       enabled: !_isLoading,
       onFieldSubmitted: (_) => _handleRegister(),
       decoration: InputDecoration(
-        labelText: 'Sifre Tekrar',
-        hintText: 'Sifrenizi tekrar girin',
+        labelText: 'Şifre Tekrar',
+        hintText: 'Şifrenizi tekrar girin',
         prefixIcon: const Icon(Icons.lock_reset_outlined),
         suffixIcon: IconButton(
           icon: Icon(
@@ -309,7 +321,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 strokeWidth: 2.5,
               ),
             )
-          : const Text('Kayit Ol'),
+          : const Text('Kayıt Ol'),
     );
   }
 
@@ -318,7 +330,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Text(
-          'Zaten hesabiniz var mi?',
+          'Zaten hesabınız var mı?',
           style: TextStyle(color: AppColors.textSecondary),
         ),
         TextButton(
@@ -326,7 +338,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ? null
               : () => Navigator.of(context).pop(),
           child: const Text(
-            'Giris Yap',
+            'Giriş Yap',
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
         ),

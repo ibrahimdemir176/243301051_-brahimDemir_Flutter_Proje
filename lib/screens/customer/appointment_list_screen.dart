@@ -6,6 +6,7 @@ import '../../models/appointment.dart';
 import '../../services/appointment_service.dart';
 import '../../services/auth_service.dart';
 import 'appointment_create_screen.dart';
+import 'appointment_detail_screen.dart';
 
 class AppointmentListScreen extends StatefulWidget {
   const AppointmentListScreen({super.key});
@@ -44,11 +45,22 @@ class _AppointmentListScreenState extends State<AppointmentListScreen> {
     }
   }
 
+  Future<void> _openDetail(Appointment a) async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => AppointmentDetailScreen(appointment: a),
+      ),
+    );
+    if (changed == true) {
+      _refresh();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Randevularim'),
+        title: const Text('Randevularım'),
       ),
       body: RefreshIndicator(
         onRefresh: _refresh,
@@ -109,7 +121,7 @@ class _AppointmentListScreenState extends State<AppointmentListScreen> {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Henuz randevunuz yok',
+                  'Henüz randevunuz yok',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -118,7 +130,7 @@ class _AppointmentListScreenState extends State<AppointmentListScreen> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Hemen yeni bir randevu olusturabilirsiniz',
+                  'Hemen yeni bir randevu oluşturabilirsiniz',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
@@ -144,70 +156,94 @@ class _AppointmentListScreenState extends State<AppointmentListScreen> {
       orElse: () => MockData.packages.first,
     );
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
+    return InkWell(
+      onTap: () => _openDetail(a),
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.directions_car,
+                    color: AppColors.primary,
+                  ),
                 ),
-                child: const Icon(
-                  Icons.directions_car,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${vehicle.brand} ${vehicle.model}',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimary,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        vehicle.plate,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                _buildStatusChip(a.status),
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Divider(height: 1, color: AppColors.border),
+            const SizedBox(height: 12),
+            _buildInfoRow(Icons.inventory_2_outlined, pkg.name),
+            const SizedBox(height: 6),
+            _buildInfoRow(Icons.location_on_outlined, branch.name),
+            const SizedBox(height: 6),
+            _buildInfoRow(
+              Icons.event_outlined,
+              '${DateFormat('dd.MM.yyyy').format(a.appointmentDate)} - ${a.appointmentTime}',
+            ),
+            const SizedBox(height: 10),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  'Detayları Gör',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(width: 4),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 12,
                   color: AppColors.primary,
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${vehicle.brand} ${vehicle.model}',
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      vehicle.plate,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _buildStatusChip(a.status),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const Divider(height: 1, color: AppColors.border),
-          const SizedBox(height: 12),
-          _buildInfoRow(Icons.inventory_2_outlined, pkg.name),
-          const SizedBox(height: 6),
-          _buildInfoRow(Icons.location_on_outlined, branch.name),
-          const SizedBox(height: 6),
-          _buildInfoRow(
-            Icons.event_outlined,
-            '${DateFormat('dd.MM.yyyy').format(a.appointmentDate)} - ${a.appointmentTime}',
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

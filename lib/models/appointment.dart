@@ -12,13 +12,13 @@ extension AppointmentStatusLabel on AppointmentStatus {
       case AppointmentStatus.pending:
         return 'Onay Bekliyor';
       case AppointmentStatus.approved:
-        return 'Onaylandi';
+        return 'Onaylandı';
       case AppointmentStatus.rejected:
         return 'Reddedildi';
       case AppointmentStatus.cancelled:
-        return 'Iptal Edildi';
+        return 'İptal Edildi';
       case AppointmentStatus.completed:
-        return 'Tamamlandi';
+        return 'Tamamlandı';
     }
   }
 }

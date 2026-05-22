@@ -45,7 +45,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Araclarim'),
+        title: const Text('Araçlarım'),
       ),
       body: RefreshIndicator(
         onRefresh: _refresh,
@@ -71,7 +71,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openAddScreen,
         icon: const Icon(Icons.add),
-        label: const Text('Arac Ekle'),
+        label: const Text('Araç Ekle'),
       ),
     );
   }
@@ -106,7 +106,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Henuz arac eklemediniz',
+                  'Henüz araç eklemediniz',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -115,7 +115,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Randevu olusturabilmek icin once bir arac ekleyin',
+                  'Randevu oluşturabilmek için önce bir araç ekleyin',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.textSecondary,

@@ -91,23 +91,23 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     if (_selectedVehicle == null) {
-      _showError('Lutfen arac seciniz');
+      _showError('Lütfen araç seçiniz');
       return;
     }
     if (_selectedBranch == null) {
-      _showError('Lutfen sube seciniz');
+      _showError('Lütfen şube seçiniz');
       return;
     }
     if (_selectedPackage == null) {
-      _showError('Lutfen hizmet paketi seciniz');
+      _showError('Lütfen hizmet paketi seçiniz');
       return;
     }
     if (_selectedDate == null) {
-      _showError('Lutfen tarih seciniz');
+      _showError('Lütfen tarih seçiniz');
       return;
     }
     if (_selectedTime == null) {
-      _showError('Lutfen saat seciniz');
+      _showError('Lütfen saat seçiniz');
       return;
     }
 
@@ -137,7 +137,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Randevu basariyla olusturuldu'),
+        content: Text('Randevu başarıyla oluşturuldu'),
         backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
       ),
@@ -192,7 +192,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Once bir arac eklemelisiniz',
+              'Önce bir araç eklemelisiniz',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -201,14 +201,14 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
             ),
             const SizedBox(height: 6),
             const Text(
-              'Randevu olusturmak icin once aracinizi ekleyin',
+              'Randevu oluşturmak için önce aracınızı ekleyin',
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Geri Don'),
+              child: const Text('Geri Dön'),
             ),
           ],
         ),
@@ -218,10 +218,10 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
 
   Widget _buildForm() {
     final dateText = _selectedDate == null
-        ? 'Tarih seciniz'
+        ? 'Tarih seçiniz'
         : DateFormat('dd.MM.yyyy').format(_selectedDate!);
     final timeText =
-        _selectedTime == null ? 'Saat seciniz' : _formatTime(_selectedTime!);
+        _selectedTime == null ? 'Saat seçiniz' : _formatTime(_selectedTime!);
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -235,7 +235,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
                 value: _selectedVehicle,
                 isExpanded: true,
                 decoration: const InputDecoration(
-                  labelText: 'Arac',
+                  labelText: 'Araç',
                   prefixIcon: Icon(Icons.directions_car_outlined),
                 ),
                 items: _vehicles
@@ -252,14 +252,14 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
                 onChanged: _isSaving
                     ? null
                     : (v) => setState(() => _selectedVehicle = v),
-                validator: (v) => v == null ? 'Arac seciniz' : null,
+                validator: (v) => v == null ? 'Araç seçiniz' : null,
               ),
               const SizedBox(height: 14),
               DropdownButtonFormField<Branch>(
                 value: _selectedBranch,
                 isExpanded: true,
                 decoration: const InputDecoration(
-                  labelText: 'Sube',
+                  labelText: 'Şube',
                   prefixIcon: Icon(Icons.location_on_outlined),
                 ),
                 items: MockData.branches
@@ -274,7 +274,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
                 onChanged: _isSaving
                     ? null
                     : (v) => setState(() => _selectedBranch = v),
-                validator: (v) => v == null ? 'Sube seciniz' : null,
+                validator: (v) => v == null ? 'Şube seçiniz' : null,
               ),
               const SizedBox(height: 14),
               DropdownButtonFormField<ServicePackage>(
@@ -299,7 +299,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
                 onChanged: _isSaving
                     ? null
                     : (v) => setState(() => _selectedPackage = v),
-                validator: (v) => v == null ? 'Paket seciniz' : null,
+                validator: (v) => v == null ? 'Paket seçiniz' : null,
               ),
               if (_selectedPackage != null) ...[
                 const SizedBox(height: 8),
@@ -334,8 +334,8 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
                 maxLines: 3,
                 maxLength: 200,
                 decoration: const InputDecoration(
-                  labelText: 'Aciklama (opsiyonel)',
-                  hintText: 'Aracinizla ilgili eklemek istediginiz notlar',
+                  labelText: 'Açıklama (opsiyonel)',
+                  hintText: 'Aracınızla ilgili eklemek istediğiniz notlar',
                   alignLabelWithHint: true,
                 ),
               ),
@@ -351,7 +351,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
                           strokeWidth: 2.5,
                         ),
                       )
-                    : const Text('Randevuyu Olustur'),
+                    : const Text('Randevuyu Oluştur'),
               ),
               const SizedBox(height: 16),
             ],
@@ -385,7 +385,7 @@ class _AppointmentCreateScreenState extends State<AppointmentCreateScreen> {
               const Icon(Icons.schedule, size: 14, color: AppColors.primary),
               const SizedBox(width: 4),
               Text(
-                'Tahmini sure: ${pkg.estimatedDuration} dk',
+                'Tahmini süre: ${pkg.estimatedDuration} dk',
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.primary,

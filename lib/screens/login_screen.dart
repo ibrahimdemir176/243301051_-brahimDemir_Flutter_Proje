@@ -27,21 +27,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'E-posta bos olamaz';
+      return 'E-posta boş olamaz';
     }
     final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
     if (!emailRegex.hasMatch(value.trim())) {
-      return 'Gecerli bir e-posta giriniz';
+      return 'Geçerli bir e-posta giriniz';
     }
     return null;
   }
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Sifre bos olamaz';
+      return 'Şifre boş olamaz';
     }
     if (value.length < 6) {
-      return 'Sifre en az 6 karakter olmali';
+      return 'Şifre en az 6 karakter olmalı';
     }
     return null;
   }
@@ -51,29 +51,41 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() => _isLoading = true);
 
-    final user = await AuthService.instance.login(
-      _emailController.text,
-      _passwordController.text,
-    );
+    try {
+      final user = await AuthService.instance.login(
+        _emailController.text,
+        _passwordController.text,
+      );
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    if (user == null) {
+      if (user == null) {
+        setState(() => _isLoading = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Geçersiz giriş bilgileri'),
+            backgroundColor: AppColors.error,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        return;
+      }
+
+      if (user.role == UserRole.admin) {
+        Navigator.of(context).pushReplacementNamed('/admin');
+      } else {
+        Navigator.of(context).pushReplacementNamed('/customer');
+      }
+    } catch (e) {
+      if (!mounted) return;
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Gecersiz giris bilgileri'),
+          content: Text('E-posta veya şifre hatalı'),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
         ),
       );
-      return;
-    }
-
-    if (user.role == UserRole.admin) {
-      Navigator.of(context).pushReplacementNamed('/admin');
-    } else {
-      Navigator.of(context).pushReplacementNamed('/customer');
     }
   }
 
@@ -126,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         const SizedBox(height: 20),
         const Text(
-          'Arac Ekspertiz',
+          'Araç Ekspertiz',
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
@@ -135,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         const SizedBox(height: 6),
         const Text(
-          'Hesabiniza giris yapin',
+          'Hesabınıza giriş yapın',
           style: TextStyle(
             fontSize: 15,
             color: AppColors.textSecondary,
@@ -168,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
       enabled: !_isLoading,
       onFieldSubmitted: (_) => _handleLogin(),
       decoration: InputDecoration(
-        labelText: 'Sifre',
+        labelText: 'Şifre',
         hintText: '******',
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
@@ -197,7 +209,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 strokeWidth: 2.5,
               ),
             )
-          : const Text('Giris Yap'),
+          : const Text('Giriş Yap'),
     );
   }
 
@@ -206,7 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Text(
-          'Hesabiniz yok mu?',
+          'Hesabınız yok mu?',
           style: TextStyle(color: AppColors.textSecondary),
         ),
         TextButton(
@@ -214,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ? null
               : () => Navigator.of(context).pushNamed('/register'),
           child: const Text(
-            'Kayit Ol',
+            'Kayıt Ol',
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
         ),

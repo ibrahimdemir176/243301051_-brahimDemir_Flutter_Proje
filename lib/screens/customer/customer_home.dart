@@ -45,11 +45,11 @@ class CustomerHome extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Musteri Paneli'),
+        title: const Text('Müşteri Paneli'),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            tooltip: 'Cikis Yap',
+            tooltip: 'Çıkış Yap',
             onPressed: () => _handleLogout(context),
           ),
         ],
@@ -60,10 +60,10 @@ class CustomerHome extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildWelcomeCard(user?.fullName ?? 'Musteri'),
+              _buildWelcomeCard(user?.fullName ?? 'Müşteri'),
               const SizedBox(height: 24),
               const Text(
-                'Hizli Erisim',
+                'Hızlı Erişim',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -111,7 +111,7 @@ class CustomerHome extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Hos Geldiniz',
+                  'Hoş Geldiniz',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
@@ -146,13 +146,13 @@ class CustomerHome extends StatelessWidget {
       ),
       _QuickAction(
         icon: Icons.directions_car_outlined,
-        title: 'Araclarim',
+        title: 'Araçlarım',
         color: AppColors.statusApproved,
         onTap: () => _openVehicles(context),
       ),
       _QuickAction(
         icon: Icons.event_note_outlined,
-        title: 'Randevularim',
+        title: 'Randevularım',
         color: AppColors.statusPending,
         onTap: () => _openAppointments(context),
       ),

@@ -49,7 +49,7 @@ class AdminHome extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            tooltip: 'Cikis Yap',
+            tooltip: 'Çıkış Yap',
             onPressed: () => _handleLogout(context),
           ),
         ],
@@ -63,7 +63,7 @@ class AdminHome extends StatelessWidget {
               _buildWelcomeCard(user?.fullName ?? 'Admin'),
               const SizedBox(height: 24),
               const Text(
-                'Yonetim',
+                'Yönetim',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -111,7 +111,7 @@ class AdminHome extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Hos Geldiniz',
+                  'Hoş Geldiniz',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
@@ -140,19 +140,19 @@ class AdminHome extends StatelessWidget {
     final actions = [
       _AdminAction(
         icon: Icons.event_note_outlined,
-        title: 'Tum Randevular',
+        title: 'Tüm Randevular',
         color: AppColors.primary,
         onTap: () => _openAppointments(context),
       ),
       _AdminAction(
         icon: Icons.people_outline,
-        title: 'Musteriler',
+        title: 'Müşteriler',
         color: AppColors.statusApproved,
         onTap: () => _openCustomers(context),
       ),
       _AdminAction(
         icon: Icons.directions_car_outlined,
-        title: 'Araclar',
+        title: 'Araçlar',
         color: AppColors.statusPending,
         onTap: () => _openVehicles(context),
       ),

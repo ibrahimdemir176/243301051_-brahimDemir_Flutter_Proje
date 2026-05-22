@@ -38,7 +38,7 @@ class ReportScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Text(
-                'Genel Bakis',
+                'Genel Bakış',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -56,13 +56,13 @@ class ReportScreen extends StatelessWidget {
                 children: [
                   _buildStatCard(
                     icon: Icons.people_outline,
-                    label: 'Toplam Musteri',
+                    label: 'Toplam Müşteri',
                     value: totalCustomers,
                     color: AppColors.primary,
                   ),
                   _buildStatCard(
                     icon: Icons.directions_car_outlined,
-                    label: 'Toplam Arac',
+                    label: 'Toplam Araç',
                     value: totalVehicles,
                     color: AppColors.statusApproved,
                   ),
@@ -82,7 +82,7 @@ class ReportScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               const Text(
-                'Randevu Durumlari',
+                'Randevu Durumları',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -109,7 +109,7 @@ class ReportScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               _buildStatusRow(
-                label: 'Iptal Edilen',
+                label: 'İptal Edilen',
                 value: cancelledAppointments,
                 color: AppColors.statusCancelled,
               ),

@@ -13,7 +13,7 @@ class VehicleManagementScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tum Araclar'),
+        title: const Text('Tüm Araçlar'),
       ),
       body: vehicles.isEmpty
           ? _buildEmptyState()
@@ -54,7 +54,7 @@ class VehicleManagementScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Henuz arac yok',
+              'Henüz araç yok',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,

@@ -51,7 +51,7 @@ class _AppointmentManagementScreenState
     if (updated == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Randevu durumu guncellenemedi'),
+          content: Text('Randevu durumu güncellenemedi'),
           backgroundColor: AppColors.error,
           behavior: SnackBarBehavior.floating,
         ),
@@ -61,7 +61,7 @@ class _AppointmentManagementScreenState
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Durum guncellendi: ${newStatus.label}'),
+        content: Text('Durum güncellendi: ${newStatus.label}'),
         backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
       ),
@@ -79,7 +79,7 @@ class _AppointmentManagementScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tum Randevular'),
+        title: const Text('Tüm Randevular'),
       ),
       body: Column(
         children: [
@@ -115,12 +115,12 @@ class _AppointmentManagementScreenState
 
   Widget _buildFilterBar() {
     final options = <_FilterOption>[
-      _FilterOption('Tumu', null),
+      _FilterOption('Tümü', null),
       _FilterOption('Onay Bekleyen', AppointmentStatus.pending),
       _FilterOption('Onaylanan', AppointmentStatus.approved),
       _FilterOption('Tamamlanan', AppointmentStatus.completed),
       _FilterOption('Reddedilen', AppointmentStatus.rejected),
-      _FilterOption('Iptal Edilen', AppointmentStatus.cancelled),
+      _FilterOption('İptal Edilen', AppointmentStatus.cancelled),
     ];
 
     return Container(
@@ -199,7 +199,7 @@ class _AppointmentManagementScreenState
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Farkli bir filtre deneyebilirsiniz',
+                  'Farklı bir filtre deneyebilirsiniz',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
@@ -324,7 +324,7 @@ class _AppointmentManagementScreenState
 
   Widget _buildStatusMenu(Appointment a) {
     return PopupMenuButton<AppointmentStatus>(
-      tooltip: 'Durum Degistir',
+      tooltip: 'Durum Değiştir',
       onSelected: (status) => _updateStatus(a, status),
       itemBuilder: (_) => AppointmentStatus.values.map((s) {
         final color = _statusColor(s);
@@ -361,7 +361,7 @@ class _AppointmentManagementScreenState
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Degistir',
+              'Değiştir',
               style: TextStyle(
                 color: AppColors.primary,
                 fontSize: 12,

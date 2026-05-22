@@ -14,7 +14,7 @@ class CustomerManagementScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Musteriler'),
+        title: const Text('Müşteriler'),
       ),
       body: customers.isEmpty
           ? _buildEmptyState()
@@ -55,7 +55,7 @@ class CustomerManagementScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Henuz musteri yok',
+              'Henüz müşteri yok',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,

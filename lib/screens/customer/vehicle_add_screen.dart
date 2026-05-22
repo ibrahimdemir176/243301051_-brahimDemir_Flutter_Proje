@@ -22,7 +22,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
   final VehicleService _vehicleService = VehicleService();
 
   final List<String> _fuelTypes = ['Benzin', 'Dizel', 'LPG', 'Hibrit', 'Elektrik'];
-  final List<String> _transmissions = ['Manuel', 'Otomatik', 'Yari Otomatik'];
+  final List<String> _transmissions = ['Manuel', 'Otomatik', 'Yarı Otomatik'];
 
   String _selectedFuelType = 'Benzin';
   String _selectedTransmission = 'Manuel';
@@ -40,24 +40,24 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
 
   String? _required(String? value, String label) {
     if (value == null || value.trim().isEmpty) {
-      return '$label bos olamaz';
+      return '$label boş olamaz';
     }
     return null;
   }
 
   String? _validateYear(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Yil bos olamaz';
+    if (value == null || value.trim().isEmpty) return 'Yıl boş olamaz';
     final year = int.tryParse(value.trim());
-    if (year == null) return 'Yil sayisal olmali';
+    if (year == null) return 'Yıl sayısal olmalı';
     final now = DateTime.now().year;
-    if (year < 1950 || year > now + 1) return 'Gecerli bir yil giriniz';
+    if (year < 1950 || year > now + 1) return 'Geçerli bir yıl giriniz';
     return null;
   }
 
   String? _validateMileage(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Km bos olamaz';
+    if (value == null || value.trim().isEmpty) return 'Km boş olamaz';
     final km = int.tryParse(value.trim());
-    if (km == null) return 'Km sayisal olmali';
+    if (km == null) return 'Km sayısal olmalı';
     if (km < 0) return 'Km negatif olamaz';
     return null;
   }
@@ -87,7 +87,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Arac basariyla eklendi'),
+        content: Text('Araç başarıyla eklendi'),
         backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
       ),
@@ -100,7 +100,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Arac Ekle'),
+        title: const Text('Araç Ekle'),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -116,7 +116,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
                     labelText: 'Marka',
-                    hintText: 'Ornek: Volkswagen',
+                    hintText: 'Örnek: Volkswagen',
                     prefixIcon: Icon(Icons.directions_car_outlined),
                   ),
                   validator: (v) => _required(v, 'Marka'),
@@ -128,7 +128,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
                     labelText: 'Model',
-                    hintText: 'Ornek: Passat',
+                    hintText: 'Örnek: Passat',
                     prefixIcon: Icon(Icons.label_outline),
                   ),
                   validator: (v) => _required(v, 'Model'),
@@ -139,8 +139,8 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
                   enabled: !_isLoading,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
-                    labelText: 'Yil',
-                    hintText: 'Ornek: 2020',
+                    labelText: 'Yıl',
+                    hintText: 'Örnek: 2020',
                     prefixIcon: Icon(Icons.calendar_today_outlined),
                   ),
                   validator: _validateYear,
@@ -161,7 +161,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
                 DropdownButtonFormField<String>(
                   value: _selectedFuelType,
                   decoration: const InputDecoration(
-                    labelText: 'Yakit Tipi',
+                    labelText: 'Yakıt Tipi',
                     prefixIcon: Icon(Icons.local_gas_station_outlined),
                   ),
                   items: _fuelTypes
@@ -200,7 +200,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
                     labelText: 'Kilometre',
-                    hintText: 'Ornek: 85000',
+                    hintText: 'Örnek: 85000',
                     prefixIcon: Icon(Icons.speed_outlined),
                   ),
                   validator: _validateMileage,
@@ -217,7 +217,7 @@ class _VehicleAddScreenState extends State<VehicleAddScreen> {
                             strokeWidth: 2.5,
                           ),
                         )
-                      : const Text('Araci Kaydet'),
+                      : const Text('Aracı Kaydet'),
                 ),
                 const SizedBox(height: 16),
               ],

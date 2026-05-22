@@ -11,17 +11,17 @@ class ProfileScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Cikis Yap'),
-        content: const Text('Hesabinizdan cikmak istediginize emin misiniz?'),
+        title: const Text('Çıkış Yap'),
+        content: const Text('Hesabınızdan çıkmak istediğinize emin misiniz?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Vazgec'),
+            child: const Text('Vazgeç'),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             child: const Text(
-              'Cikis Yap',
+              'Çıkış Yap',
               style: TextStyle(color: AppColors.error),
             ),
           ),
@@ -39,7 +39,7 @@ class ProfileScreen extends StatelessWidget {
   String _roleLabel(UserRole role) {
     switch (role) {
       case UserRole.customer:
-        return 'Musteri';
+        return 'Müşteri';
       case UserRole.admin:
         return 'Admin / Eksper';
     }
@@ -54,7 +54,7 @@ class ProfileScreen extends StatelessWidget {
         title: const Text('Profilim'),
       ),
       body: user == null
-          ? const Center(child: Text('Kullanici bilgisi bulunamadi'))
+          ? const Center(child: Text('Kullanıcı bilgisi bulunamadı'))
           : SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
@@ -174,7 +174,7 @@ class ProfileScreen extends StatelessWidget {
           _divider(),
           _buildInfoTile(
             icon: Icons.calendar_today_outlined,
-            label: 'Hesap Olusturma Tarihi',
+            label: 'Hesap Oluşturma Tarihi',
             value: DateFormat('dd.MM.yyyy').format(user.createdAt),
             isLast: true,
           ),
@@ -248,7 +248,7 @@ class ProfileScreen extends StatelessWidget {
       onPressed: () => _handleLogout(context),
       icon: const Icon(Icons.logout, color: AppColors.error),
       label: const Text(
-        'Cikis Yap',
+        'Çıkış Yap',
         style: TextStyle(
           color: AppColors.error,
           fontWeight: FontWeight.w600,
