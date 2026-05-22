@@ -3,6 +3,7 @@ import '../../constants/app_colors.dart';
 import '../../services/auth_service.dart';
 import 'appointment_create_screen.dart';
 import 'appointment_list_screen.dart';
+import 'profile_screen.dart';
 import 'vehicle_list_screen.dart';
 
 class CustomerHome extends StatelessWidget {
@@ -32,12 +33,9 @@ class CustomerHome extends StatelessWidget {
     );
   }
 
-  void _showComingSoon(BuildContext context, String title) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$title sonraki commitlerde eklenecek'),
-        behavior: SnackBarBehavior.floating,
-      ),
+  void _openProfile(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const ProfileScreen()),
     );
   }
 
@@ -162,7 +160,7 @@ class CustomerHome extends StatelessWidget {
         icon: Icons.person_outline,
         title: 'Profilim',
         color: AppColors.statusCompleted,
-        onTap: () => _showComingSoon(context, 'Profilim'),
+        onTap: () => _openProfile(context),
       ),
     ];
 
